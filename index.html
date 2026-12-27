@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101410">
+<title>The Last Frame — Pub Pool</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- In-game HUD -->
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <button id="btnMenu" class="ghost-btn" aria-label="Menu">☰</button>
+    <div id="turnInfo">
+      <span id="turnDot"></span><span id="turnText">Your break</span>
+      <span id="groupInfo"></span>
+    </div>
+    <button id="btnCamera" class="ghost-btn">Overhead</button>
+  </div>
+  <div id="callout" class="hidden"></div>
+
+  <div id="controls" class="hand-right">
+    <div id="aimPanel">
+      <button id="btnAimL" class="ctl-btn" aria-label="Aim left">◀</button>
+      <button id="btnFine" class="ctl-btn">Fine aim</button>
+      <button id="btnSpin" class="ctl-btn">Spin</button>
+      <button id="btnGuide" class="ctl-btn on">Guide</button>
+      <button id="btnAimR" class="ctl-btn" aria-label="Aim right">▶</button>
+    </div>
+    <div id="powerPanel">
+      <label for="power">Power</label>
+      <input id="power" type="range" min="2" max="100" value="45">
+    </div>
+    <button id="btnReplay" class="ctl-btn hidden">↺ Replay last shot</button>
+    <button id="btnShoot">STRIKE</button>
+    <button id="btnPlace" class="hidden">Place ball</button>
+  </div>
+
+  <div id="spinPad" class="hidden">
+    <p>Strike point on the cue ball</p>
+    <canvas id="spinCanvas" width="180" height="180"></canvas>
+    <div class="row">
+      <button id="btnSpinReset" class="ctl-btn">Centre</button>
+      <button id="btnSpinDone" class="ctl-btn">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Main menu -->
+<div id="menu" class="screen">
+  <div class="menu-inner">
+    <h1>The Last Frame</h1>
+    <p class="tagline">British pub pool, played properly.</p>
+    <nav>
+      <button class="menu-btn" id="mOnline">Play Online <span class="soon">Private codes, matchmaking — needs the game server running</span></button>
+      <button class="menu-btn" id="mComputer">Play Computer</button>
+      <button class="menu-btn" id="mLocal">Local Two Player</button>
+      <button class="menu-btn" id="mPractice">Practice</button>
+      <button class="menu-btn" id="mStats">Statistics</button>
+      <button class="menu-btn" id="mAch">Achievements</button>
+      <button class="menu-btn" id="mCustom">Customisation</button>
+      <button class="menu-btn" id="mSettings">Settings</button>
+      <button class="menu-btn" id="mRules">How It Works</button>
+    </nav>
+    <p class="foot">No ads. No in-app purchases. Just pool.</p>
+  </div>
+</div>
+
+<!-- Sub-screens -->
+<div id="page" class="screen hidden">
+  <div class="menu-inner">
+    <h2 id="pageTitle">Settings</h2>
+    <div id="pageBody"></div>
+    <button class="menu-btn" id="pageBack">Back</button>
+  </div>
+</div>
+
+<!-- Frame over -->
+<div id="gameover" class="screen hidden">
+  <div class="menu-inner">
+    <h2 id="winnerText">Frame over</h2>
+    <p id="winnerSub" class="tagline"></p>
+    <button class="menu-btn" id="btnAgain">Rack 'Em Again</button>
+    <button class="menu-btn" id="btnToMenu">Main Menu</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

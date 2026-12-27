@@ -1,0 +1,9 @@
+{
+  "name": "the-last-frame-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Authoritative WebSocket game server for The Last Frame",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}
